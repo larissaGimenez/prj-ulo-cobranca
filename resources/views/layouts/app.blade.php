@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
     <link href="{{ asset('assets/css/theme.min.css') }}" type="text/css" rel="stylesheet" id="style-default">
     <link href="{{ asset('assets/css/user.min.css') }}" type="text/css" rel="stylesheet" id="user-style-default">
+    <link href="{{ asset('vendors/choices/choices.min.css') }}" rel="stylesheet" />
 
     <style>
         .loader-container {
@@ -62,6 +63,7 @@
         }
     </style>
 
+    @vite(['resources/js/app.js'])
     @stack('styles')
 </head>
 
@@ -96,6 +98,7 @@
     <script src="{{ asset('vendors/feather-icons/feather.min.js') }}"></script>
     <script src="{{ asset('vendors/dayjs/dayjs.min.js') }}"></script>
     <script src="{{ asset('assets/js/phoenix.js') }}"></script>
+    <script src="{{ asset('vendors/choices/choices.min.js') }}"></script>
 
 
 

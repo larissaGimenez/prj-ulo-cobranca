@@ -153,6 +153,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/kanban', [KanbanController::class, 'index'])->name('kanban.index');
 
     //Modulo Negociações
+    Route::get('negotiations/search-operations', [NegotiationController::class, 'searchOperations'])->name('negotiations.search_operations');
     Route::resource('negotiations', NegotiationController::class);
 
 
