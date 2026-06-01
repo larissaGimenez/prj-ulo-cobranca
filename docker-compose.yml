@@ -1,33 +1,91 @@
 services:
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
-    image: prj-ulo-cobranca
+
+    env_file:
+      - .env
+
+    container_name: hml-app
+
+    restart: unless-stopped
+
+    expose:
+      - "9000"
+
+    environment:
+      APP_ENV: hml
+      APP_DEBUG: "false"
+
+    depends_on:
+      - db
+      - redis
+
+    networks:
+      - hml-network
+
+
+  nginx:
+    image: nginx:alpine
+
+    container_name: hml-nginx
+
+    restart: unless-stopped
+
     ports:
-      - "8000:8000"
+      - "8080:80"
+
     volumes:
       - .:/var/www/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+    depends_on:
+      - app
+
     networks:
-      - ulo-network
+      - hml-network
+      - shared-gateway
+
 
   db:
-    image: postgres:15-alpine
-    container_name: ulo-db-postgres
-    ports:
-      - "5433:5432"
+    image: postgres:17-alpine
+
+    container_name: hml-db
+
+    restart: unless-stopped
+
     environment:
-      POSTGRES_DB: 'bd-ulo-cobranca'
-      POSTGRES_USER: 'admin'
-      POSTGRES_PASSWORD: 'admin123'
+      POSTGRES_DB: bd-hml-ulo-cobranca
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+
     volumes:
-      - db-data-pg:/var/lib/postgresql/data
+      - hml-db-data:/var/lib/postgresql/data
+
     networks:
-      - ulo-network
+      - hml-network
+
+
+  redis:
+    image: redis:7-alpine
+
+    container_name: hml-redis
+
+    restart: unless-stopped
+
+    networks:
+      - hml-network
+
 
 networks:
-  ulo-network:
+  hml-network:
     driver: bridge
 
+  shared-gateway:
+    external: true
+
+
 volumes:
-  db-data-pg:
+  hml-db-data:
